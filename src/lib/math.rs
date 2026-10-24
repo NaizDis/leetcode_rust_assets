@@ -312,3 +312,36 @@ pub fn sortable_integers(nums: Vec<i32>) -> i32 {
     }
     ans as i32
 }
+
+//LeetCode 2406
+pub fn count_days_together(
+    arrive_alice: String,
+    leave_alice: String,
+    arrive_bob: String,
+    leave_bob: String,
+) -> i32 {
+    fn date_to_day(s: &[u8]) -> i32 {
+        let months = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+        let m = ((s[0] - b'0') * 10 + (s[1] - b'0')) as usize;
+        let d = ((s[3] - b'0') * 10 + (s[4] - b'0')) as i32;
+        let mut day = d;
+        for i in 0..m - 1 {
+            day += months[i];
+        }
+        day
+    }
+
+    let a_start = date_to_day(arrive_alice.as_bytes());
+    let a_end = date_to_day(leave_alice.as_bytes());
+    let b_start = date_to_day(arrive_bob.as_bytes());
+    let b_end = date_to_day(leave_bob.as_bytes());
+
+    let start = a_start.max(b_start);
+    let end = a_end.min(b_end);
+
+    if start <= end {
+        end - start + 1
+    } else {
+        0
+    }
+}

@@ -680,3 +680,48 @@ pub fn find_median_sorted_arrays(nums1: Vec<i32>, nums2: Vec<i32>) -> f64 {
     }
     0.0
 }
+
+//LeetCode 3644
+pub fn sort_permutation(nums: Vec<i32>) -> i32 {
+    if nums.is_sorted() {
+        return 0;
+    }
+    let n = nums.len();
+    let mut max_k = n;
+    let mut pos_vec = Vec::new();
+    for i in 0..n {
+        if nums[i] != i as i32 {
+            pos_vec.push(i);
+        }
+    }
+    for &i in &pos_vec {
+        max_k = max_k & i;
+    }
+    max_k as i32
+}
+
+//LeetCode 3863
+pub fn min_operations(s: String) -> i32 {
+    let s_bits = s.as_bytes();
+    let n = s.len();
+    let (mut mx, mut min) = (b'a', b'z');
+    for &c in s_bits {
+        mx = mx.max(c);
+        min = min.min(c);
+    }
+    if s_bits.is_sorted() {
+        return 0;
+    }
+    if n == 2 {
+        return -1;
+    }
+    if s_bits[0] == min || s_bits[n - 1] == mx {
+        return 1;
+    }
+    for i in 1..n - 1 {
+        if s_bits[i] == min || s_bits[i] == mx {
+            return 2;
+        }
+    }
+    3
+}
