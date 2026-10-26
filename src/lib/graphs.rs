@@ -382,3 +382,101 @@ pub fn remaining_methods(n: i32, k: i32, invocations: Vec<Vec<i32>>) -> Vec<i32>
 
     (0..n).filter(|m| !suspicious.contains(m)).collect()
 }
+
+//LeetCode 1254
+pub fn closed_island(grid: Vec<Vec<i32>>) -> i32 {
+    let (m, n) = (grid.len(), grid[0].len());
+    if m <= 2 || n <= 2 {
+        return 0;
+    }
+    let mut states = vec![vec![false; n]; m];
+
+    const DIRS: [(i32, i32); 4] = [(-1, 0), (1, 0), (0, -1), (0, 1)];
+    let mut closed_island_count = 0;
+
+    for r in 1..m - 1 {
+        for c in 1..n - 1 {
+            if grid[r][c] == 0 && !states[r][c] {
+                let mut is_closed = true;
+                use std::collections::VecDeque;
+                let mut que = VecDeque::new();
+
+                states[r][c] = true;
+                que.push_back((r, c));
+
+                while let Some((c_r, c_c)) = que.pop_front() {
+                    if c_r == 0 || c_c == 0 || c_c == n - 1 || c_r == m - 1 {
+                        is_closed = false;
+                    }
+
+                    for (dr, dc) in DIRS {
+                        let nr = dr + c_r as i32;
+                        let nc = dc + c_c as i32;
+
+                        if nr >= 0 && nr < m as i32 && nc >= 0 && nc < n as i32 {
+                            let nr = nr as usize;
+                            let nc = nc as usize;
+
+                            if !states[nr][nc] && grid[nr][nc] == 0 {
+                                states[nr][nc] = true;
+                                que.push_back((nr, nc));
+                            }
+                        }
+                    }
+                }
+
+                if is_closed {
+                    closed_island_count += 1;
+                }
+            }
+        }
+    }
+
+    closed_island_count
+}
+
+//LeetCode 3619
+pub fn count_islands(grid: Vec<Vec<i32>>, k: i32) -> i32 {
+    let (m, n) = (grid.len(), grid[0].len());
+    let mut states = vec![vec![false; n]; m];
+
+    const DIRS: [(i32, i32); 4] = [(-1, 0), (1, 0), (0, -1), (0, 1)];
+    let mut closed_island_count = 0;
+
+    for r in 0..m {
+        for c in 0..n {
+            if grid[r][c] != 0 && !states[r][c] {
+                let mut total_val = grid[r][c];
+                use std::collections::VecDeque;
+                let mut que = VecDeque::new();
+
+                states[r][c] = true;
+                que.push_back((r, c));
+
+                while let Some((c_r, c_c)) = que.pop_front() {
+                    for (dr, dc) in DIRS {
+                        let nr = dr + c_r as i32;
+                        let nc = dc + c_c as i32;
+
+                        if nr >= 0 && nr < m as i32 && nc >= 0 && nc < n as i32 {
+                            let nr = nr as usize;
+                            let nc = nc as usize;
+
+                            if !states[nr][nc] && grid[nr][nc] != 0 {
+                                total_val += grid[nr][nc];
+                                states[nr][nc] = true;
+                                que.push_back((nr, nc));
+                            }
+                        }
+                    }
+                }
+
+                if total_val % k == 0 {
+                    closed_island_count += 1;
+                }
+            }
+        }
+    }
+
+    closed_island_count
+}
