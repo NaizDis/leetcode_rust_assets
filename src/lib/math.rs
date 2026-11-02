@@ -345,3 +345,9 @@ pub fn count_days_together(
         0
     }
 }
+
+//Leetocde 453
+pub fn min_moves(nums: Vec<i32>) -> i32 {
+    let min = nums.iter().min().copied().unwrap();
+    nums.iter().map(|&x| x - min).sum()
+}

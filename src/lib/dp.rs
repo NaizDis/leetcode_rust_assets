@@ -185,3 +185,31 @@ pub fn maximal_square(matrix: Vec<Vec<char>>) -> i32 {
     }
     max_area * max_area
 }
+
+//LeetCode 3665
+pub fn unique_paths2(grid: Vec<Vec<i32>>) -> i32 {
+    const MOD: i32 = 1_000_000_007;
+    let (m, n) = (grid.len(), grid[0].len());
+    let mut dp = vec![vec![(0, 0); n]; m];
+    dp[0][0].0 = 1;
+
+    for i in 0..m {
+        for j in 0..n {
+            if i > 0 {
+                if grid[i - 1][j] == 0 {
+                    dp[i][j].0 = (dp[i - 1][j].0 + dp[i - 1][j].1) % MOD;
+                } else {
+                    dp[i][j].0 = dp[i - 1][j].1;
+                }
+            }
+            if j > 0 {
+                if grid[i][j - 1] == 0 {
+                    dp[i][j].1 = (dp[i][j - 1].0 + dp[i][j - 1].1) % MOD;
+                } else {
+                    dp[i][j].1 = dp[i][j - 1].0;
+                }
+            }
+        }
+    }
+    (dp[m - 1][n - 1].0 + dp[m - 1][n - 1].1) % MOD
+}

@@ -446,7 +446,7 @@ pub fn count_islands(grid: Vec<Vec<i32>>, k: i32) -> i32 {
     for r in 0..m {
         for c in 0..n {
             if grid[r][c] != 0 && !states[r][c] {
-                let mut total_val = grid[r][c];
+                let mut total_val = grid[r][c] as i64;
                 use std::collections::VecDeque;
                 let mut que = VecDeque::new();
 
@@ -463,7 +463,7 @@ pub fn count_islands(grid: Vec<Vec<i32>>, k: i32) -> i32 {
                             let nc = nc as usize;
 
                             if !states[nr][nc] && grid[nr][nc] != 0 {
-                                total_val += grid[nr][nc];
+                                total_val += grid[nr][nc] as i64;
                                 states[nr][nc] = true;
                                 que.push_back((nr, nc));
                             }
@@ -471,7 +471,7 @@ pub fn count_islands(grid: Vec<Vec<i32>>, k: i32) -> i32 {
                     }
                 }
 
-                if total_val % k == 0 {
+                if total_val % k as i64 == 0 {
                     closed_island_count += 1;
                 }
             }
@@ -479,4 +479,15 @@ pub fn count_islands(grid: Vec<Vec<i32>>, k: i32) -> i32 {
     }
 
     closed_island_count
+}
+
+//LeetCode 3963
+pub fn create_grid(m: i32, n: i32) -> Vec<String> {
+    let (m, n) = (m as usize, n as usize);
+    let mut ans = Vec::new();
+    for _ in 0..m - 1 {
+        ans.push(format!(".{}", "#".repeat(n - 1)));
+    }
+    ans.push(format!("{}", ".".repeat(n)));
+    ans
 }
