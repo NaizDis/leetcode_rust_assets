@@ -312,3 +312,43 @@ pub fn min_swaps(nums: Vec<i32>) -> i32 {
     }
     n as i32 - cycles
 }
+//Leetcode 2295
+pub fn array_change(nums: Vec<i32>, operations: Vec<Vec<i32>>) -> Vec<i32> {
+    //On^2
+    // let (n, m) = (nums.len(), operations.len());
+    // let mut nums = nums;
+    // for op in operations {
+    //     if let Some(id) = nums.iter().position(|&x| x == op[0]) {
+    //         nums[id] = op[1];
+    //     }
+    // }
+    // nums
+
+    let (n, m) = (nums.len(), operations.len());
+    let mut nums = nums;
+    use std::collections::HashMap;
+    let mut map = HashMap::new();
+    for (i, &v) in nums.iter().enumerate() {
+        map.insert(v, i);
+    }
+    for op in operations {
+        nums[map[&op[0]]] = op[1];
+        map.insert(op[1], map[&op[0]]);
+        map.remove(&op[0]);
+    }
+    nums
+    // vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {
+    //     int m = operations.size();
+    //     unordered_map<int,int> mp;
+    //     for (int i = 0;i<nums.size();i++){
+    //         mp[nums[i]] = i;
+    //     }
+    //     for (const auto& op : operations){
+    //         int idx = mp[op[0]];
+    //         nums[idx] = op[1];
+    //         mp[op[1]] = idx;
+    //         mp.erase(op[0]);
+    //         }
+    //     return nums;
+    // }
+}

@@ -213,3 +213,62 @@ pub fn unique_paths2(grid: Vec<Vec<i32>>) -> i32 {
     }
     (dp[m - 1][n - 1].0 + dp[m - 1][n - 1].1) % MOD
 }
+
+//LeetCode 2088
+pub fn count_pyramids(grid: Vec<Vec<i32>>) -> i32 {
+    let (m, n) = (grid.len(), grid[0].len());
+    let mut res = 0;
+
+    // Normal pyramid: apex at top, grows downward
+    let mut dp = vec![vec![0; n]; m];
+    for i in 0..m {
+        for j in 0..n {
+            if grid[i][j] == 1 {
+                dp[i][j] = 1;
+            }
+        }
+    }
+    for i in (0..m - 1).rev() {
+        for j in 1..n - 1 {
+            if grid[i][j] == 1 {
+                dp[i][j] = dp[i + 1][j - 1].min(dp[i + 1][j]).min(dp[i + 1][j + 1]) + 1;
+            }
+        }
+    }
+    for i in 0..m {
+        for j in 0..n {
+            if dp[i][j] >= 2 {
+                res += (dp[i][j] - 1) as i32;
+            }
+        }
+    }
+
+    // Inverse pyramid: apex at bottom, grows upward
+    let mut dp_d = vec![vec![0; n]; m];
+    for i in 0..m {
+        for j in 0..n {
+            if grid[i][j] == 1 {
+                dp_d[i][j] = 1;
+            }
+        }
+    }
+    for i in 1..m {
+        for j in 1..n - 1 {
+            if grid[i][j] == 1 {
+                dp_d[i][j] = dp_d[i - 1][j - 1]
+                    .min(dp_d[i - 1][j])
+                    .min(dp_d[i - 1][j + 1])
+                    + 1;
+            }
+        }
+    }
+    for i in 0..m {
+        for j in 0..n {
+            if dp_d[i][j] >= 2 {
+                res += (dp_d[i][j] - 1) as i32;
+            }
+        }
+    }
+
+    res
+}

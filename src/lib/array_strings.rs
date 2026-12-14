@@ -725,3 +725,89 @@ pub fn min_operations(s: String) -> i32 {
     }
     3
 }
+
+//Leetcode 1844
+pub fn replace_digits(s: String) -> String {
+    let s_bts = s.as_bytes();
+    let on = s_bts.len();
+    let mut n = s_bts.len();
+    let mut ev_flag = true;
+    if on % 2 != 0 {
+        ev_flag = false;
+        n -= 1;
+    }
+
+    let mut res = String::new();
+    let mut i = 0;
+
+    while i < n {
+        res.push(s_bts[i] as char);
+        res.push((s_bts[i] + s_bts[i + 1] - b'0') as char);
+        i += 2;
+    }
+    if !ev_flag {
+        res.push(s_bts[on - 1] as char);
+    }
+    res
+    // string replaceDigits(string s) {
+    //         int len = s.size();
+    //         if (len%2!=0) len--;
+    //         for (int i =1;i<len;i+=2){
+    //             s[i] = s[i]+s[i-1] - '0';
+    //         }
+    //         return s;
+    //     }
+}
+
+//Leetcode 3732
+pub fn max_product(nums: Vec<i32>) -> i64 {
+    let n = nums.len();
+    let mut n_nums: Vec<i64> = nums.iter().map(|&x| x.abs() as i64).collect();
+    n_nums.sort();
+    100_000 * n_nums[n - 1] * n_nums[n - 2]
+    // long long maxProduct(vector<int>& nums) {
+    //     long long mx_1 = LLONG_MIN;
+    //     long long mx_2 = LLONG_MIN;
+    //     int n = nums.size();
+    //     for (int i = 0;i<n;i++){
+    //         int n = abs(nums[i]);
+    //         if (n>mx_1){
+    //             mx_2=mx_1;
+    //             mx_1=n;
+    //         }else if (n>mx_2){
+    //             mx_2 = n;
+    //         }
+    //     }
+    //     return 10e4 * mx_1 * mx_2;
+    //
+    // }
+}
+
+//Leetcode 2256
+pub fn minimum_average_difference(nums: Vec<i32>) -> i32 {
+    let n = nums.len();
+    let mut sum_f = vec![0i64; n];
+    sum_f[0] = nums[0] as i64;
+    for i in 1..n {
+        sum_f[i] = sum_f[i - 1] + nums[i] as i64;
+    }
+    let t = sum_f[n - 1];
+
+    let mut min_val = i64::MAX;
+    let mut min_idx = 0;
+
+    for i in 0..n {
+        let left_avg = sum_f[i] / (i as i64 + 1);
+        let right_avg = if i == n - 1 {
+            0
+        } else {
+            (t - sum_f[i]) / (n as i64 - i as i64 - 1)
+        };
+        let diff = (left_avg - right_avg).abs();
+        if diff < min_val {
+            min_val = diff;
+            min_idx = i;
+        }
+    }
+    min_idx as i32
+}
