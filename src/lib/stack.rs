@@ -1,3 +1,5 @@
+use std::io::BufRead;
+
 // LeetCode #682
 pub fn cal_points(operations: vec<string>) -> i32 {
     let mut rec = vec![];
@@ -333,4 +335,59 @@ pub fn remove_duplicate_letters(s: String) -> String {
     }
 
     String::from_utf8(monotonic).expect("valid UTF-8")
+}
+
+//LeetCode 3561
+pub fn resulting_string(s: String) -> String {
+    let s_bts = s.as_bytes();
+    let n = s_bts.len();
+    if n == 1 {
+        return s;
+    }
+    let mut op_stk = vec![];
+    op_stk.push(s_bts[0]);
+
+    for i in 1..n {
+        let ti = s_bts[i];
+        if let Some(&to) = op_stk.last() {
+            if to + 1 == ti
+                || to - 1 == ti
+                || (ti == b'a' && to == b'z')
+                || (ti == b'z' && to == b'a')
+            {
+                op_stk.pop();
+            } else {
+                op_stk.push(ti);
+            }
+        } else {
+            op_stk.push(ti);
+        }
+    }
+
+    String::from_utf8(op_stk).expect("")
+    // string resultingString(string s) {
+    //         int n = s.size();
+    //         if (n == 1) return s;
+    //
+    //         vector<char> op_stk;
+    //         for (int i = 0; i < n; ++i) {
+    //             char ti = s[i];
+    //             if (!op_stk.empty()) {
+    //                 char to = op_stk.back();
+    //                 bool consecutive = (to + 1 == ti) ||
+    //                                    (to - 1 == ti) ||
+    //                                    (ti == 'a' && to == 'z') ||
+    //                                    (ti == 'z' && to == 'a');
+    //                 if (consecutive) {
+    //                     op_stk.pop_back();
+    //                 } else {
+    //                     op_stk.push_back(ti);
+    //                 }
+    //             } else {
+    //                 op_stk.push_back(ti);
+    //             }
+    //         }
+    //
+    //         return string(op_stk.begin(), op_stk.end());
+    //     }
 }

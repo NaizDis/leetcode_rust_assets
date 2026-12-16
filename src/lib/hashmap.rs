@@ -1,6 +1,7 @@
 use core::num;
 use std::{
     collections::{HashMap, HashSet},
+    str::pattern::Pattern,
     usize,
 };
 // LeetCode #771
@@ -351,4 +352,40 @@ pub fn array_change(nums: Vec<i32>, operations: Vec<Vec<i32>>) -> Vec<i32> {
     //         }
     //     return nums;
     // }
+}
+
+//LeetCode 2301
+pub fn match_replacement(s: String, sub: String, mappings: Vec<Vec<char>>) -> bool {
+    let s = s.as_bytes();
+    let s_n = s.len();
+    let suub = sub.as_bytes();
+    let sub_n = suub.len();
+
+    if s_n < sub_n {
+        return false;
+    }
+
+    // O(1) lookup table for ASCII characters: can_replace[old][new]
+    let mut can_replace = [[false; 128]; 128];
+    for m in mappings {
+        can_replace[m[0] as usize][m[1] as usize] = true;
+    }
+
+    // Inclusive range (0..=s_n - sub_n) checks the final alignment too
+    for i in 0..=s_n - sub_n {
+        let mut cr_diff = true;
+        for p in 0..sub_n {
+            let s_char = s[p + i] as usize;
+            let sub_char = suub[p] as usize;
+            if s_char != sub_char && !can_replace[sub_char][s_char] {
+                cr_diff = false;
+                break;
+            }
+        }
+        if cr_diff {
+            return true;
+        }
+    }
+
+    false
 }

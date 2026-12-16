@@ -210,3 +210,24 @@ pub fn find_duplicate(nums: Vec<i32>) -> i32 {
     }
     s
 }
+
+//LeetCode 3884
+pub fn first_matching_index(s: String) -> i32 {
+    let s_bts = s.as_bytes();
+    let n = s.len();
+    if n == 1 {
+        return 0;
+    }
+    let mut r = n - 1;
+    for i in 0..n {
+        if i > r {
+            break;
+        }
+        if s_bts[i] == s_bts[r] {
+            return i as i32;
+        } else {
+            r -= 1;
+        }
+    }
+    -1
+}

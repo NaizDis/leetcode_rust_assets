@@ -351,3 +351,44 @@ pub fn min_moves(nums: Vec<i32>) -> i32 {
     let min = nums.iter().min().copied().unwrap();
     nums.iter().map(|&x| x - min).sum()
 }
+
+//Leetocde 1201
+
+pub fn nth_ugly_number(n: i32, a: i32, b: i32, c: i32) -> i32 {
+    fn gcd(mut a: u128, mut b: u128) -> u128 {
+        while b != 0 {
+            let t = b;
+            b = a % b;
+            a = t;
+        }
+        a
+    }
+
+    fn lcm(a: u128, b: u128) -> u128 {
+        (a / gcd(a, b)) * b
+    }
+    let (n, a, b, c) = (n as u128, a as u128, b as u128, c as u128);
+
+    // Precompute all pairwise and triple LCMs once
+    let ab = lcm(a, b);
+    let bc = lcm(b, c);
+    let ac = lcm(a, c);
+    let abc = lcm(ab, c);
+
+    let mut low: u128 = 1;
+    let mut high: u128 = 2_000_000_000;
+
+    while low < high {
+        let mid = low + (high - low) / 2;
+        let count =
+            (mid / a) + (mid / b) + (mid / c) - (mid / ab) - (mid / bc) - (mid / ac) + (mid / abc);
+
+        if count < n {
+            low = mid + 1;
+        } else {
+            high = mid;
+        }
+    }
+
+    low as i32
+}

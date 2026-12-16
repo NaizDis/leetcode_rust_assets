@@ -491,3 +491,45 @@ pub fn create_grid(m: i32, n: i32) -> Vec<String> {
     ans.push(format!("{}", ".".repeat(n)));
     ans
 }
+
+//LeetCode 1992
+pub fn find_farmland(land: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
+    let (m, n) = (land.len(), land[0].len());
+    let mut states = vec![vec![false; n]; m];
+    let mut res = Vec::new();
+
+    for r in 0..m {
+        for c in 0..n {
+            if land[r][c] != 0 && !states[r][c] {
+                let mut crr_farm = Vec::new();
+                crr_farm.push(r);
+                crr_farm.push(c);
+
+                let (mut i, mut j) = (r, c);
+                while i + 1 < m {
+                    if land[i + 1][j] == 1 {
+                        i += 1;
+                    } else {
+                        break;
+                    }
+                }
+                while j + 1 < n {
+                    if land[i][j + 1] == 1 {
+                        j += 1;
+                    } else {
+                        break;
+                    }
+                }
+                crr_farm.push(i);
+                crr_farm.push(j);
+                for p in r..=i {
+                    for q in c..=j {
+                        states[p][q] = true;
+                    }
+                }
+                res.push(crr_farm.iter().map(|&x| x as i32).collect());
+            }
+        }
+    }
+    res
+}

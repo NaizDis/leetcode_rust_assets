@@ -1,3 +1,6 @@
+use core::num;
+use std::{io::BufRead, vec};
+
 // LeetCode #70
 pub fn climb_stairs(n: i32) -> i32 {
     if n <= 2 {
@@ -270,5 +273,86 @@ pub fn count_pyramids(grid: Vec<Vec<i32>>) -> i32 {
         }
     }
 
+    res
+}
+
+//LeetCode 2086
+pub fn minimum_buckets(hamsters: String) -> i32 {
+    let arr = hamsters.as_bytes();
+    let n = arr.len();
+    let mut bit_arr = vec![0; n];
+    let mut res = 0;
+    for i in 0..n {
+        if arr[i] == b'H' {
+            bit_arr[i] = 1;
+        }
+    }
+    if n == 1 && bit_arr[0] == 1 {
+        return -1;
+    }
+
+    for i in 0..n {
+        if bit_arr[i] != 1 {
+            continue;
+        }
+        // Already fed by a bucket on the left?
+        if i > 0 && bit_arr[i - 1] == 2 {
+            continue;
+        }
+        // Feed by placing bucket on the right
+        if i + 1 < n && bit_arr[i + 1] == 0 {
+            bit_arr[i + 1] = 2;
+            res += 1;
+        }
+        // Feed by placing bucket on the left
+        else if i > 0 && bit_arr[i - 1] == 0 {
+            bit_arr[i - 1] = 2;
+            res += 1;
+        } else {
+            return -1;
+        }
+    }
+
+    res
+}
+
+//LeetCode 3738
+pub fn longest_subarray(nums: Vec<i32>) -> i32 {
+    let n = nums.len();
+    if n <= 2 {
+        return n as i32;
+    }
+    let mut pre = vec![1; n];
+    let mut suf = vec![1; n];
+    for i in 1..n {
+        if nums[i - 1] <= nums[i] {
+            pre[i] = pre[i - 1] + 1;
+        }
+    }
+
+    for i in (0..n - 1).rev() {
+        if nums[i] <= nums[i + 1] {
+            suf[i] = suf[i + 1] + 1;
+        }
+    }
+    let imP = if let Some(&mP) = pre.iter().max() {
+        mP
+    } else {
+        1
+    };
+    let imS = if let Some(&mS) = suf.iter().max() {
+        mS
+    } else {
+        1
+    };
+    let mut res = imS.max(imP);
+
+    for i in 1..n - 1 {
+        if nums[i - 1] <= nums[i + 1] {
+            res = res.max(pre[i - 1] + suf[i + 1] + 1);
+        } else {
+            res = res.max(pre[i].max(suf[i]) + 1);
+        }
+    }
     res
 }
