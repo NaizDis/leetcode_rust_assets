@@ -391,3 +391,47 @@ pub fn resulting_string(s: String) -> String {
     //         return string(op_stk.begin(), op_stk.end());
     //     }
 }
+
+//LeetCode 2104
+pub fn sub_array_ranges(nums: Vec<i32>) -> i64 {
+    ////Runnig min_max
+    //let mut ans = 0_i64;
+    //
+    //    for (l, &first) in nums.iter().enumerate() {
+    //        let (mut lo, mut hi) = (first, first);
+    //        for &x in &nums[l + 1..] {
+    //            lo = lo.min(x);
+    //            hi = hi.max(x);
+    //            ans += i64::from(hi) - i64::from(lo);
+    //        }
+    //    }
+    //    ans
+    let n = nums.len();
+    let mut res = 0i64;
+    let mut mono_high = vec![];
+    let mut mono_low = vec![];
+
+    for r in 0..=n {
+        while let Some(&i) = mono_high.last() {
+            if r < n && nums[i] > nums[r] {
+                break;
+            }
+            mono_high.pop();
+            let start = mono_high.last().map_or(i + 1, |&left| i - left);
+            res += i64::from(nums[i]) * start as i64 * (r - i) as i64;
+        }
+        while let Some(&i) = mono_low.last() {
+            if r < n && nums[i] < nums[r] {
+                break;
+            }
+            mono_low.pop();
+            let start = mono_low.last().map_or(i + 1, |&left| i - left);
+            res -= i64::from(nums[i]) * start as i64 * (r - i) as i64;
+        }
+        if r < n {
+            mono_low.push(r);
+            mono_high.push(r);
+        }
+    }
+    res
+}

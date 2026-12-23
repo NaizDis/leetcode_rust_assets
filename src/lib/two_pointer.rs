@@ -231,3 +231,16 @@ pub fn first_matching_index(s: String) -> i32 {
     }
     -1
 }
+
+//LeetCode 1961
+pub fn is_prefix_string(s: String, words: Vec<String>) -> bool {
+    let w_len = words.len();
+    let mut c_S = String::from("");
+    for i in 0..w_len {
+        c_S += &words[i];
+        if c_S == s {
+            return true;
+        }
+    }
+    false
+}

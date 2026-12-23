@@ -811,3 +811,36 @@ pub fn minimum_average_difference(nums: Vec<i32>) -> i32 {
     }
     min_idx as i32
 }
+
+//Leetcode 3872
+pub fn longest_arithmetic(nums: Vec<i32>) -> i32 {
+    let n = nums.len();
+
+    let mut d = vec![f64::NAN; n + 1];
+    for i in 1..n {
+        d[i] = (nums[i] - nums[i - 1]) as f64;
+    }
+
+    let mut pre = vec![1usize; n + 1];
+    let mut suf = vec![1usize; n + 1];
+
+    for i in 1..n + 1 {
+        if d[i] == d[i - 1] {
+            pre[i] = pre[i - 1] + 1;
+        }
+    }
+    for j in (0..n).rev() {
+        if d[j] == d[j + 1] {
+            suf[j] = suf[j + 1] + 1;
+        }
+    }
+
+    let mut res = *suf.iter().max().unwrap() + 1;
+    for i in 1..n - 1 {
+        let s = d[i] + d[i + 1];
+        let l = if 2.0 * d[i - 1] == s { pre[i - 1] } else { 0 };
+        let r = if 2.0 * d[i + 2] == s { suf[i + 2] } else { 0 };
+        res = res.max(l + r + 2);
+    }
+    (res.min(n - 1) + 1) as i32
+}
