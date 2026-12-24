@@ -844,3 +844,14 @@ pub fn longest_arithmetic(nums: Vec<i32>) -> i32 {
     }
     (res.min(n - 1) + 1) as i32
 }
+
+//LeetCode 3545
+pub fn min_deletion(s: String, k: i32) -> i32 {
+    let s = s.as_bytes();
+    let mut hash = vec![0; 26];
+    for i in s {
+        hash[(i - b'a') as usize] += 1;
+    }
+    hash.sort_unstable_by(|a, b| b.cmp(a));
+    hash.iter().skip(k as usize).sum()
+}

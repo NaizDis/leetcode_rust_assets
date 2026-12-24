@@ -1,5 +1,5 @@
 use core::num;
-use std::{io::BufRead, vec};
+use std::{intrinsics::fmul_fast, io::BufRead, vec};
 
 // LeetCode #70
 pub fn climb_stairs(n: i32) -> i32 {
@@ -355,4 +355,75 @@ pub fn longest_subarray(nums: Vec<i32>) -> i32 {
         }
     }
     res
+}
+
+//LeetCode 2262
+pub fn appeal_sum(s: String) -> i64 {
+    //Brute Force
+    // let s = s.as_bytes();
+    // let n = s.len();
+    // let mut res = 0i64;
+    // for i in 0..n {
+    //     for j in 0..26 {
+    //         if let Some(k) = s[0..i + 1].iter().rposition(|&x| x == j + b'a') {
+    //             res += (k + 1) as i64;
+    //         }
+    //     }
+    // }
+    // res
+
+    let mut last_pos = [0i64; 26];
+    let mut res = 0i64;
+    let mut cur = 0i64;
+
+    for (i, &b) in s.as_bytes().iter().enumerate() {
+        let c = (b - b'a') as usize;
+        let idx = (i + 1) as i64;
+
+        cur += idx - last_pos[c];
+        last_pos[c] = idx;
+
+        res += cur;
+    }
+    res
+}
+
+//LeetCode 1202
+pub fn smallest_string_with_swaps(s: String, pairs: Vec<Vec<i32>>) -> String {
+    let n = s.len();
+    let mut adj = vec![Vec::new(); n];
+    for p in &pairs {
+        let (a, b) = (p[0] as usize, p[1] as usize);
+        adj[a].push(b);
+        adj[b].push(a);
+    }
+
+    let mut bytes = s.into_bytes();
+    let mut visited = vec![false; n];
+
+    for start in 0..n {
+        if visited[start] {
+            continue;
+        }
+
+        let mut comp = Vec::new();
+        let mut stack = vec![start];
+        visited[start] = true;
+        while let Some(u) = stack.pop() {
+            comp.push(u);
+            for &v in &adj[u] {
+                if !visited[v] {
+                    visited[v] = true;
+                    stack.push(v);
+                }
+            }
+        }
+        comp.sort_unstable();
+        let mut chars: Vec<u8> = comp.iter().map(|&i| bytes[i]).collect();
+        chars.sort_unstable();
+        for (&i, &c) in comp.iter().zip(chars.iter()) {
+            bytes[i] = c;
+        }
+    }
+    String::from_utf8(bytes).unwrap()
 }
